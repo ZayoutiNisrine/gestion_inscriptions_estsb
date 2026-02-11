@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Inscriptions - Admin ESTSB</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-dashboard">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-header-left">
+            <h1><i class="fas fa-shield-alt"></i> Administration ESTSB</h1>
+            <p>Gestion des Inscriptions</p>
+        </div>
+        <div class="admin-header-right">
+            <div class="admin-notifications">
+                <i class="fas fa-bell"></i>
+                <span class="notification-count">12</span>
+            </div>
+            <div class="admin-user">
+                <span id="admin-name">Administrateur</span>
+                <button id="admin-logout" class="btn-admin-logout">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de Bord</a></li>
+                    <li><a href="etudiants.html"><i class="fas fa-users"></i> Étudiants</a></li>
+                    <li class="active"><a href="inscriptions.html"><i class="fas fa-file-signature"></i> Inscriptions</a></li>
+                    <li><a href="filieres.html"><i class="fas fa-book"></i> Filières</a></li>
+                    <li><a href="rapports.html"><i class="fas fa-chart-bar"></i> Rapports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Admin Content -->
+        <main class="admin-main">
+            <div class="admin-content-header">
+                <h2><i class="fas fa-file-contract"></i> Demandes d'Inscription</h2>
+                <div class="admin-actions">
+                    <button class="btn-admin-action" id="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Actualiser
+                    </button>
+                    <button class="btn-admin-action" id="assign-btn">
+                        <i class="fas fa-user-tag"></i> Assigner
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtres rapides -->
+            <div class="quick-filters">
+                <button class="filter-btn active" data-filter="all">Toutes <span class="count">(245)</span></button>
+                <button class="filter-btn" data-filter="pending">En attente <span class="count">(87)</span></button>
+                <button class="filter-btn" data-filter="review">En vérification <span class="count">(45)</span></button>
+                <button class="filter-btn" data-filter="validated">Validées <span class="count">(98)</span></button>
+                <button class="filter-btn" data-filter="rejected">Rejetées <span class="count">(15)</span></button>
+                <button class="filter-btn" data-filter="urgent">Urgentes <span class="count badge-urgent">(12)</span></button>
+            </div>
+
+            <!-- Filtres avancés -->
+            <div class="advanced-filters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="filter-date">Date de soumission:</label>
+                        <input type="date" id="filter-date-from">
+                        <span>à</span>
+                        <input type="date" id="filter-date-to">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-filiere-ins">Filière:</label>
+                        <select id="filter-filiere-ins">
+                            <option value="">Toutes</option>
+                            <option value="gi">Génie Informatique</option>
+                            <option value="gae">Génie Agro-Environnement</option>
+                            <!-- autres filières -->
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-agent">Agent assigné:</label>
+                        <select id="filter-agent">
+                            <option value="">Tous</option>
+                            <option value="1">M. BENANI</option>
+                            <option value="2">Mme. SAIDI</option>
+                            <option value="3">M. ALAOUI</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn-filter" id="apply-filters-btn">Appliquer les filtres</button>
+                    <button class="btn-reset" id="reset-filters-btn">Réinitialiser</button>
+                </div>
+            </div>
+
+            <!-- Liste des inscriptions -->
+            <div class="inscriptions-list">
+                <div class="inscription-card status-pending">
+                    <div class="inscription-header">
+                        <div class="inscription-id">
+                            <strong>#EST20240087</strong>
+                            <span class="badge badge-pending">En attente</span>
+                        </div>
+                        <div class="inscription-date">
+                            <i class="fas fa-clock"></i> 18/03/2024
+                        </div>
+                    </div>
+                    <div class="inscription-body">
+                        <div class="student-info">
+                            <h4>Ahmed BENANI</h4>
+                            <p><i class="fas fa-id-card"></i> AB123456</p>
+                            <p><i class="fas fa-envelope"></i> ahmed.benani@email.com</p>
+                            <p><i class="fas fa-phone"></i> 0612-345678</p>
+                        </div>
+                        <div class="filiere-info">
+                            <h4>Filière choisie</h4>
+                            <p><strong>Génie Informatique (DUT)</strong></p>
+                            <p>1er choix</p>
+                        </div>
+                        <div class="documents-info">
+                            <h4>Documents</h4>
+                            <div class="doc-status">
+                                <span class="doc-completed">4/5</span> complétés
+                            </div>
+                            <p class="doc-missing">Photo manquante</p>
+                        </div>
+                        <div class="actions-info">
+                            <div class="assigned-to">
+                                <small>Assigné à: <strong>Mme. SAIDI</strong></small>
+                            </div>
+                            <div class="inscription-actions">
+                                <button class="btn-action view" title="Voir dossier">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action validate" title="Valider">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="btn-action reject" title="Rejeter">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <button class="btn-action comment" title="Commenter">
+                                    <i class="fas fa-comment"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plus de cartes d'inscription -->
+                <div class="inscription-card status-review">
+                    <div class="inscription-header">
+                        <div class="inscription-id">
+                            <strong>#EST20240086</strong>
+                            <span class="badge badge-review">En vérification</span>
+                        </div>
+                        <div class="inscription-date urgent">
+                            <i class="fas fa-exclamation-circle"></i> 17/03/2024
+                        </div>
+                    </div>
+                    <!-- Contenu similaire -->
+                </div>
+
+                <div class="inscription-card status-validated">
+                    <div class="inscription-header">
+                        <div class="inscription-id">
+                            <strong>#EST20240085</strong>
+                            <span class="badge badge-validated">Validée</span>
+                        </div>
+                        <div class="inscription-date">
+                            <i class="fas fa-check-circle"></i> 16/03/2024
+                        </div>
+                    </div>
+                    <!-- Contenu similaire -->
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn prev" disabled>
+                    <i class="fas fa-chevron-left"></i> Précédent
+                </button>
+                <div class="page-numbers">
+                    <span class="page-number active">1</span>
+                    <span class="page-number">2</span>
+                    <span class="page-number">3</span>
+                    <span class="page-dots">...</span>
+                    <span class="page-number">10</span>
+                </div>
+                <button class="page-btn next">
+                    Suivant <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="page-info">
+                    <span>10 éléments par page</span>
+                </div>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="inscription-stats">
+                <div class="stat-item">
+                    <h4>Taux de validation</h4>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <span class="progress-text">65%</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <h4>Délai moyen de traitement</h4>
+                    <p class="stat-value">2.5 jours</p>
+                </div>
+                <div class="stat-item">
+                    <h4>Inscriptions aujourd'hui</h4>
+                    <p class="stat-value">12</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de validation -->
+    <div id="validation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Validation de l'inscription</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="validation-form">
+                    <div class="form-group">
+                        <label for="validation-decision">Décision *</label>
+                        <select id="validation-decision" required>
+                            <option value="">Sélectionner une décision</option>
+                            <option value="validate">Valider l'inscription</option>
+                            <option value="reject">Rejeter l'inscription</option>
+                            <option value="request_info">Demander des informations</option>
+                            <option value="hold">Mettre en attente</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="validation-comment">Commentaire *</label>
+                        <textarea id="validation-comment" rows="4" required 
+                                  placeholder="Raison de la décision..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="validation-next-step">Prochaine étape</label>
+                        <input type="text" id="validation-next-step" 
+                               placeholder="Ex: Fournir diplôme original">
+                    </div>
+                    <div class="form-group">
+                        <label for="validation-deadline">Date limite</label>
+                        <input type="date" id="validation-deadline">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary close-modal">Annuler</button>
+                        <button type="submit" class="btn btn-primary">Confirmer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script src="../assets/js/inscriptions-admin.js"></script>
+</body>
+</html>

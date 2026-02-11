@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statut d'Inscription - ESTSB</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/forms.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="status-container">
+        <div class="status-header">
+            <h1><i class="fas fa-chart-line"></i> Suivi de votre inscription</h1>
+            <p>Numéro de dossier: <strong id="dossier-number">EST20240001</strong></p>
+        </div>
+
+        <!-- Timeline de progression -->
+        <div class="timeline">
+            <div class="timeline-step completed">
+                <div class="step-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Formulaire soumis</h4>
+                    <p>15 Mars 2024</p>
+                </div>
+            </div>
+            <div class="timeline-step completed">
+                <div class="step-icon">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Documents uploadés</h4>
+                    <p>3/5 documents validés</p>
+                </div>
+            </div>
+            <div class="timeline-step current">
+                <div class="step-icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Vérification administrative</h4>
+                    <p>En cours</p>
+                </div>
+            </div>
+            <div class="timeline-step">
+                <div class="step-icon">
+                    <i class="fas fa-check-double"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Validation finale</h4>
+                    <p>En attente</p>
+                </div>
+            </div>
+            <div class="timeline-step">
+                <div class="step-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Inscription définitive</h4>
+                    <p>En attente</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Détails du statut -->
+        <div class="status-details">
+            <div class="status-card">
+                <h3><i class="fas fa-info-circle"></i> Détails de l'inscription</h3>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <strong>Nom complet:</strong>
+                        <span id="status-nom">Mohamed ALAMI</span>
+                    </div>
+                    <div class="status-item">
+                        <strong>Filière choisie:</strong>
+                        <span id="status-filiere">Génie Informatique (DUT)</span>
+                    </div>
+                    <div class="status-item">
+                        <strong>Date de soumission:</strong>
+                        <span id="status-date">15/03/2024</span>
+                    </div>
+                    <div class="status-item">
+                        <strong>Dernière mise à jour:</strong>
+                        <span id="status-update">18/03/2024</span>
+                    </div>
+                    <div class="status-item">
+                        <strong>Statut actuel:</strong>
+                        <span class="status-badge in-progress">En vérification</span>
+                    </div>
+                    <div class="status-item">
+                        <strong>Agent responsable:</strong>
+                        <span id="status-agent">Mme. SAIDI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <h3><i class="fas fa-comment-dots"></i> Commentaires</h3>
+                <div class="comments-list">
+                    <div class="comment">
+                        <div class="comment-header">
+                            <strong>Administration</strong>
+                            <span class="comment-date">18/03/2024</span>
+                        </div>
+                        <p>Votre dossier est en cours de vérification. Un email vous sera envoyé pour la suite.</p>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-header">
+                            <strong>Vous</strong>
+                            <span class="comment-date">16/03/2024</span>
+                        </div>
+                        <p>J'ai téléchargé les documents manquants.</p>
+                    </div>
+                </div>
+                <div class="comment-form">
+                    <textarea id="new-comment" placeholder="Ajouter un commentaire..."></textarea>
+                    <button class="btn btn-primary">Envoyer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents status -->
+        <div class="documents-status">
+            <h3><i class="fas fa-file-alt"></i> État des documents</h3>
+            <table class="documents-table">
+                <thead>
+                    <tr>
+                        <th>Document</th>
+                        <th>Statut</th>
+                        <th>Date d'upload</th>
+                        <th>Commentaire</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CIN recto-verso</td>
+                        <td><span class="doc-status validated">Validé</span></td>
+                        <td>15/03/2024</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Diplôme du Bac</td>
+                        <td><span class="doc-status validated">Validé</span></td>
+                        <td>15/03/2024</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Relevé de notes du Bac</td>
+                        <td><span class="doc-status validated">Validé</span></td>
+                        <td>15/03/2024</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Photo d'identité</td>
+                        <td><span class="doc-status pending">En attente</span></td>
+                        <td>16/03/2024</td>
+                        <td>Photo floue</td>
+                    </tr>
+                    <tr>
+                        <td>Certificat de résidence</td>
+                        <td><span class="doc-status missing">Manquant</span></td>
+                        <td>-</td>
+                        <td>À fournir</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Actions -->
+        <div class="status-actions">
+            <button class="btn btn-primary">
+                <i class="fas fa-print"></i> Imprimer le récapitulatif
+            </button>
+            <button class="btn btn-secondary">
+                <i class="fas fa-envelope"></i> Contacter l'administration
+            </button>
+            <a href="documents.html" class="btn btn-success">
+                <i class="fas fa-upload"></i> Compléter les documents
+            </a>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/etudiant.js"></script>
+</body>
+</html>

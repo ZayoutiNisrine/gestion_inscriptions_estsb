@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapports et Statistiques - Admin ESTSB</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-dashboard">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-header-left">
+            <h1><i class="fas fa-shield-alt"></i> Administration ESTSB</h1>
+            <p>Rapports et Statistiques</p>
+        </div>
+        <div class="admin-header-right">
+            <div class="admin-notifications">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="admin-user">
+                <span id="admin-name">Administrateur</span>
+                <button id="admin-logout" class="btn-admin-logout">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de Bord</a></li>
+                    <li><a href="etudiants.html"><i class="fas fa-users"></i> Étudiants</a></li>
+                    <li><a href="inscriptions.html"><i class="fas fa-file-signature"></i> Inscriptions</a></li>
+                    <li><a href="filieres.html"><i class="fas fa-book"></i> Filières</a></li>
+                    <li class="active"><a href="rapports.html"><i class="fas fa-chart-bar"></i> Rapports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Admin Content -->
+        <main class="admin-main">
+            <div class="admin-content-header">
+                <h2><i class="fas fa-chart-line"></i> Tableau de Bord Analytique</h2>
+                <div class="admin-actions">
+                    <div class="date-range">
+                        <label for="report-period">Période:</label>
+                        <select id="report-period">
+                            <option value="today">Aujourd'hui</option>
+                            <option value="week">Cette semaine</option>
+                            <option value="month" selected>Ce mois</option>
+                            <option value="quarter">Ce trimestre</option>
+                            <option value="year">Cette année</option>
+                            <option value="custom">Personnalisée</option>
+                        </select>
+                    </div>
+                    <button class="btn-admin-action" id="generate-report-btn">
+                        <i class="fas fa-download"></i> Générer rapport
+                    </button>
+                    <button class="btn-admin-action" id="print-report-btn">
+                        <i class="fas fa-print"></i> Imprimer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Période personnalisée (cachée par défaut) -->
+            <div id="custom-period" class="custom-period" style="display: none;">
+                <div class="period-inputs">
+                    <div class="input-group">
+                        <label>Du:</label>
+                        <input type="date" id="start-date" value="2024-01-01">
+                    </div>
+                    <div class="input-group">
+                        <label>Au:</label>
+                        <input type="date" id="end-date" value="2024-12-31">
+                    </div>
+                    <button class="btn-apply">Appliquer</button>
+                </div>
+            </div>
+
+            <!-- Statistiques clés -->
+            <div class="key-metrics">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: #e3f2fd;">
+                        <i class="fas fa-user-graduate" style="color: #1976d2;"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Étudiants</h3>
+                        <p class="metric-value">1,245</p>
+                        <p class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i> 12% vs mois dernier
+                        </p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: #e8f5e9;">
+                        <i class="fas fa-file-signature" style="color: #388e3c;"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Nouvelles Inscriptions</h3>
+                        <p class="metric-value">87</p>
+                        <p class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i> 8% vs mois dernier
+                        </p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: #fff3e0;">
+                        <i class="fas fa-percentage" style="color: #f57c00;"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Taux de Validation</h3>
+                        <p class="metric-value">78.5%</p>
+                        <p class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i> 5.2% vs mois dernier
+                        </p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: #fce4ec;">
+                        <i class="fas fa-clock" style="color: #c2185b;"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Délai Moyen</h3>
+                        <p class="metric-value">2.3 jours</p>
+                        <p class="metric-change negative">
+                            <i class="fas fa-arrow-down"></i> 0.5 jours
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphiques -->
+            <div class="charts-container">
+                <div class="chart-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Inscriptions par mois</h3>
+                            <select class="chart-filter">
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="inscriptionsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Répartition par filière</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="filiereChart"></canvas>
+                        </div>
+                        <div class="chart-legend" id="filiereLegend"></div>
+                    </div>
+                </div>
+
+                <div class="chart-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Statut des inscriptions</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Évolution annuelle</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="evolutionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableaux de données -->
+            <div class="data-tables">
+                <!-- Top 5 des filières -->
+                <div class="data-table-card">
+                    <h3><i class="fas fa-trophy"></i> Top 5 des filières les plus demandées</h3>
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Filière</th>
+                                <th>Type</th>
+                                <th>Demandes</th>
+                                <th>Taux d'acceptation</th>
+                                <th>Place disponible</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Génie Informatique</td>
+                                <td><span class="badge badge-dut">DUT</span></td>
+                                <td>245</td>
+                                <td>
+                                    <div class="progress-bar-small">
+                                        <div class="progress-fill" style="width: 82%"></div>
+                                    </div>
+                                    <span>82%</span>
+                                </td>
+                                <td>22/120</td>
+                            </tr>
+                            <tr>
+                                <td>Comptabilité, Gestion (CGCF)</td>
+                                <td><span class="badge badge-bachelor">Bachelor</span></td>
+                                <td>187</td>
+                                <td>
+                                    <div class="progress-bar-small">
+                                        <div class="progress-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span>75%</span>
+                                </td>
+                                <td>45/90</td>
+                            </tr>
+                            <tr>
+                                <td>Génie Agro-Environnement</td>
+                                <td><span class="badge badge-dut">DUT</span></td>
+                                <td>156</td>
+                                <td>
+                                    <div class="progress-bar-small">
+                                        <div class="progress-fill" style="width: 68%"></div>
+                                    </div>
+                                    <span>68%</span>
+                                </td>
+                                <td>25/80</td>
+                            </tr>
+                            <tr>
+                                <td>Techniques de Management</td>
+                                <td><span class="badge badge-dut">DUT</span></td>
+                                <td>134</td>
+                                <td>
+                                    <div class="progress-bar-small">
+                                        <div class="progress-fill" style="width: 72%"></div>
+                                    </div>
+                                    <span>72%</span>
+                                </td>
+                                <td>28/100</td>
+                            </tr>
+                            <tr>
+                                <td>Cybersécurité (CSTC)</td>
+                                <td><span class="badge badge-bachelor">Bachelor</span></td>
+                                <td>112</td>
+                                <td>
+                                    <div class="progress-bar-small">
+                                        <div class="progress-fill" style="width: 65%"></div>
+                                    </div>
+                                    <span>65%</span>
+                                </td>
+                                <td>21/60</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Performances des agents -->
+                <div class="data-table-card">
+                    <h3><i class="fas fa-chart-line"></i> Performance des agents</h3>
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Agent</th>
+                                <th>Traités</th>
+                                <th>Validés</th>
+                                <th>Rejetés</th>
+                                <th>Taux de validation</th>
+                                <th>Délai moyen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mme. SAIDI</td>
+                                <td>245</td>
+                                <td>198</td>
+                                <td>47</td>
+                                <td>80.8%</td>
+                                <td>1.8 jours</td>
+                            </tr>
+                            <tr>
+                                <td>M. BENANI</td>
+                                <td>187</td>
+                                <td>145</td>
+                                <td>42</td>
+                                <td>77.5%</td>
+                                <td>2.1 jours</td>
+                            </tr>
+                            <tr>
+                                <td>M. ALAOUI</td>
+                                <td>156</td>
+                                <td>120</td>
+                                <td>36</td>
+                                <td>76.9%</td>
+                                <td>2.5 jours</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Rapports générables -->
+            <div class="reports-section">
+                <h3><i class="fas fa-file-pdf"></i> Rapports disponibles</h3>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="report-content">
+                            <h4>Rapport des étudiants</h4>
+                            <p>Liste complète des étudiants avec détails</p>
+                            <button class="btn-generate" data-report="etudiants">
+                                Générer PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-file-signature"></i>
+                        </div>
+                        <div class="report-content">
+                            <h4>Rapport des inscriptions</h4>
+                            <p>Statistiques et analyse des inscriptions</p>
+                            <button class="btn-generate" data-report="inscriptions">
+                                Générer PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="report-content">
+                            <h4>Rapport des diplômés</h4>
+                            <p>Analyse des étudiants diplômés</p>
+                            <button class="btn-generate" data-report="diplomes">
+                                Générer PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="report-content">
+                            <h4>Rapport financier</h4>
+                            <p>Revenus et frais d'inscription</p>
+                            <button class="btn-generate" data-report="financier">
+                                Générer PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export de données -->
+            <div class="export-section">
+                <h3><i class="fas fa-database"></i> Export de données</h3>
+                <div class="export-options">
+                    <div class="export-format">
+                        <label>Format:</label>
+                        <select id="export-format">
+                            <option value="csv">CSV</option>
+                            <option value="excel">Excel</option>
+                            <option value="json">JSON</option>
+                            <option value="pdf">PDF</option>
+                        </select>
+                    </div>
+                    <div class="export-data">
+                        <label>Données:</label>
+                        <select id="export-data">
+                            <option value="etudiants">Étudiants</option>
+                            <option value="inscriptions">Inscriptions</option>
+                            <option value="filieres">Filières</option>
+                            <option value="statistiques">Statistiques</option>
+                        </select>
+                    </div>
+                    <button class="btn-export" id="export-data-btn">
+                        <i class="fas fa-download"></i> Exporter
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de prévisualisation -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content modal-xl">
+            <div class="modal-header">
+                <h3>Prévisualisation du rapport</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="report-preview">
+                    <!-- Le rapport sera généré ici -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Fermer</button>
+                <button class="btn btn-primary" id="print-preview-btn">
+                    <i class="fas fa-print"></i> Imprimer
+                </button>
+                <button class="btn btn-success" id="download-preview-btn">
+                    <i class="fas fa-download"></i> Télécharger
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script src="../assets/js/rapports.js"></script>
+</body>
+</html>

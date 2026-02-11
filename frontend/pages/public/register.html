@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - ESTSB Gestion des Inscriptions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../assets/css/auth.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="icon" href="../../assets/images/logo.png">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="school-logo">
+                    <i class="bi bi-person-plus fs-1 text-primary"></i>
+                </div>
+                <h2>Inscription Étudiant</h2>
+                <p>Créez votre compte pour débuter votre inscription</p>
+            </div>
+            
+            <div class="auth-body">
+                <!-- Indicateur de progression -->
+                <div class="progress-container mb-4">
+                    <div class="progress-label">
+                        <span>Étape 1 sur 3</span>
+                        <span>33%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 33%"></div>
+                    </div>
+                </div>
+                
+                <!-- Messages d'alerte -->
+                <div id="alertMessage" class="d-none"></div>
+                
+                <!-- Formulaire d'inscription -->
+                <form id="registerForm">
+                    <h5 class="mb-4 text-primary">
+                        <i class="bi bi-person-badge me-2"></i>Informations personnelles
+                    </h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="nom" class="form-label">
+                                    <i class="bi bi-person me-2"></i>Nom *
+                                </label>
+                                <input type="text" class="form-control" id="nom" 
+                                       placeholder="Votre nom de famille" required>
+                                <div class="invalid-feedback">Le nom est requis.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="prenom" class="form-label">
+                                    <i class="bi bi-person me-2"></i>Prénom *
+                                </label>
+                                <input type="text" class="form-control" id="prenom" 
+                                       placeholder="Votre prénom" required>
+                                <div class="invalid-feedback">Le prénom est requis.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="cne" class="form-label">
+                                    <i class="bi bi-card-checklist me-2"></i>CNE *
+                                </label>
+                                <input type="text" class="form-control" id="cne" 
+                                       placeholder="Ex: G123456789" required
+                                       pattern="[A-Z][0-9]{9}"
+                                       title="Format: L123456789 (10 caractères)">
+                                <div class="invalid-feedback">Format CNE invalide.</div>
+                                <small class="form-text text-muted">Format: L123456789</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="cin" class="form-label">
+                                    <i class="bi bi-person-badge me-2"></i>CIN *
+                                </label>
+                                <input type="text" class="form-control" id="cin" 
+                                       placeholder="Ex: AB123456" required
+                                       pattern="[A-Z]{2}[0-9]{6}"
+                                       title="Format: AA123456 (8 caractères)">
+                                <div class="invalid-feedback">Format CIN invalide.</div>
+                                <small class="form-text text-muted">Format: AA123456</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="dateNaissance" class="form-label">
+                                    <i class="bi bi-calendar me-2"></i>Date de naissance *
+                                </label>
+                                <input type="date" class="form-control" id="dateNaissance" 
+                                       required max="2006-12-31">
+                                <div class="invalid-feedback">Vous devez avoir au moins 16 ans.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="genre" class="form-label">
+                                    <i class="bi bi-gender-ambiguous me-2"></i>Genre
+                                </label>
+                                <select class="form-select" id="genre">
+                                    <option value="M">Masculin</option>
+                                    <option value="F">Féminin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-4">
+                        <label for="telephone" class="form-label">
+                            <i class="bi bi-telephone me-2"></i>Téléphone
+                        </label>
+                        <input type="tel" class="form-control" id="telephone" 
+                               placeholder="Ex: 0612345678"
+                               pattern="[0-9]{10}"
+                               title="10 chiffres requis">
+                        <div class="invalid-feedback">Numéro de téléphone invalide.</div>
+                    </div>
+                    
+                    <h5 class="mb-4 text-primary mt-4">
+                        <i class="bi bi-envelope me-2"></i>Informations de connexion
+                    </h5>
+                    
+                    <div class="form-group mb-3">
+                        <label for="email" class="form-label">
+                            <i class="bi bi-envelope me-2"></i>Email *
+                        </label>
+                        <input type="email" class="form-control" id="email" 
+                               placeholder="votre.email@exemple.com" required>
+                        <div class="invalid-feedback">Email invalide ou déjà utilisé.</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="bi bi-lock me-2"></i>Mot de passe *
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="password" 
+                                           placeholder="Min. 6 caractères" required
+                                           minlength="6">
+                                    <button type="button" class="password-toggle">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">Le mot de passe doit contenir au moins 6 caractères.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label for="confirmPassword" class="form-label">
+                                    <i class="bi bi-lock me-2"></i>Confirmer le mot de passe *
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="confirmPassword" 
+                                           placeholder="Répétez le mot de passe" required>
+                                    <button type="button" class="password-toggle">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">Les mots de passe ne correspondent pas.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        <input type="checkbox" class="form-check-input" id="acceptTerms" required>
+                        <label class="form-check-label" for="acceptTerms">
+                            J'accepte les <a href="#" class="text-decoration-none">conditions d'utilisation</a> 
+                            et la <a href="#" class="text-decoration-none">politique de confidentialité</a>
+                        </label>
+                        <div class="invalid-feedback">Vous devez accepter les conditions.</div>
+                    </div>
+                    
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="auth-btn flex-grow-1" id="submitBtn">
+                            <span id="btnText">Créer mon compte</span>
+                            <div class="loading-spinner d-none" id="loadingSpinner"></div>
+                        </button>
+                        <a href="../../index.html" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-lg"></i>
+                        </a>
+                    </div>
+                </form>
+                
+                <div class="auth-footer mt-4">
+                    <p class="mb-0">
+                        Déjà inscrit ? 
+                        <a href="login.html" class="text-decoration-none fw-bold">Connectez-vous</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/forms.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurer les toggles de mot de passe
+            forms.togglePasswordVisibility('password', 'passwordToggle');
+            forms.togglePasswordVisibility('confirmPassword', 'confirmPasswordToggle');
+            
+            // Validation en temps réel
+            const emailInput = document.getElementById('email');
+            const cneInput = document.getElementById('cne');
+            const cinInput = document.getElementById('cin');
+            
+            // Valider l'email
+            emailInput.addEventListener('blur', async function() {
+                if (this.value) {
+                    const disponible = await auth.checkEmailAvailability(this.value);
+                    if (!disponible) {
+                        this.classList.add('is-invalid');
+                        this.nextElementSibling.textContent = 'Cet email est déjà utilisé';
+                    } else {
+                        this.classList.remove('is-invalid');
+                        this.classList.add('is-valid');
+                    }
+                }
+            });
+            
+            // Valider le CNE
+            cneInput.addEventListener('blur', async function() {
+                if (this.value) {
+                    const disponible = await auth.checkCneAvailability(this.value);
+                    if (!disponible) {
+                        this.classList.add('is-invalid');
+                        this.nextElementSibling.textContent = 'Ce CNE est déjà utilisé';
+                    } else {
+                        this.classList.remove('is-invalid');
+                        this.classList.add('is-valid');
+                    }
+                }
+            });
+            
+            // Valider le CIN
+            cinInput.addEventListener('blur', async function() {
+                if (this.value) {
+                    const disponible = await auth.checkCinAvailability(this.value);
+                    if (!disponible) {
+                        this.classList.add('is-invalid');
+                        this.nextElementSibling.textContent = 'Ce CIN est déjà utilisé';
+                    } else {
+                        this.classList.remove('is-invalid');
+                        this.classList.add('is-valid');
+                    }
+                }
+            });
+            
+            // Validation des mots de passe
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            
+            confirmPasswordInput.addEventListener('input', function() {
+                if (passwordInput.value !== this.value) {
+                    this.classList.add('is-invalid');
+                    this.nextElementSibling.textContent = 'Les mots de passe ne correspondent pas';
+                } else {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                    passwordInput.classList.add('is-valid');
+                }
+            });
+            
+            // Date de naissance max (16 ans minimum)
+            const today = new Date();
+            const minDate = new Date(today.getFullYear() - 16, today.getMonth(), today.getDate());
+            document.getElementById('dateNaissance').max = minDate.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>

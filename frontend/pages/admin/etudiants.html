@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Étudiants - Admin ESTSB</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+</head>
+<body class="admin-dashboard">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-header-left">
+            <h1><i class="fas fa-shield-alt"></i> Administration ESTSB</h1>
+            <p>Gestion des Étudiants</p>
+        </div>
+        <div class="admin-header-right">
+            <div class="admin-notifications">
+                <i class="fas fa-bell"></i>
+                <span class="notification-count">5</span>
+            </div>
+            <div class="admin-user">
+                <span id="admin-name">Administrateur</span>
+                <button id="admin-logout" class="btn-admin-logout">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de Bord</a></li>
+                    <li class="active"><a href="etudiants.html"><i class="fas fa-users"></i> Étudiants</a></li>
+                    <li><a href="inscriptions.html"><i class="fas fa-file-signature"></i> Inscriptions</a></li>
+                    <li><a href="filieres.html"><i class="fas fa-book"></i> Filières</a></li>
+                    <li><a href="rapports.html"><i class="fas fa-chart-bar"></i> Rapports</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Admin Content -->
+        <main class="admin-main">
+            <div class="admin-content-header">
+                <h2><i class="fas fa-user-graduate"></i> Liste des Étudiants</h2>
+                <div class="admin-actions">
+                    <button class="btn-admin-action" id="add-etudiant-btn">
+                        <i class="fas fa-user-plus"></i> Ajouter étudiant
+                    </button>
+                    <button class="btn-admin-action" id="import-etudiants-btn">
+                        <i class="fas fa-upload"></i> Importer
+                    </button>
+                    <button class="btn-admin-action" id="export-etudiants-btn">
+                        <i class="fas fa-download"></i> Exporter
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtres et recherche -->
+            <div class="admin-filters">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-etudiants" placeholder="Rechercher par nom, CIN, email...">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-filiere">Filière:</label>
+                    <select id="filter-filiere">
+                        <option value="">Toutes les filières</option>
+                        <option value="gi">Génie Informatique</option>
+                        <option value="gae">Génie Agro-Environnement</option>
+                        <option value="ge">Génie Équin</option>
+                        <option value="tm">Techniques de Management</option>
+                        <option value="etde">ETDE</option>
+                        <option value="cgcf">CGCF</option>
+                        <option value="bdapa">BDAPA</option>
+                        <option value="cstc">CSTC</option>
+                        <option value="isitw">ISITW</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-statut">Statut:</label>
+                    <select id="filter-statut">
+                        <option value="">Tous les statuts</option>
+                        <option value="actif">Actif</option>
+                        <option value="inactif">Inactif</option>
+                        <option value="en_attente">En attente</option>
+                        <option value="diplome">Diplômé</option>
+                        <option value="abandon">Abandon</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-annee">Année scolaire:</label>
+                    <select id="filter-annee">
+                        <option value="">Toutes années</option>
+                        <option value="2024-2025">2024-2025</option>
+                        <option value="2023-2024">2023-2024</option>
+                        <option value="2022-2023">2022-2023</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tableau des étudiants -->
+            <div class="admin-table-section">
+                <div class="table-actions">
+                    <div class="table-info">
+                        <span id="total-etudiants">0</span> étudiants trouvés
+                    </div>
+                    <div class="table-buttons">
+                        <button class="btn-table-action" id="select-all-btn">
+                            <i class="fas fa-check-square"></i> Tout sélectionner
+                        </button>
+                        <button class="btn-table-action" id="deselect-all-btn">
+                            <i class="fas fa-square"></i> Tout désélectionner
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="etudiants-table" class="admin-table display">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-checkbox"></th>
+                                <th>ID</th>
+                                <th>Nom complet</th>
+                                <th>CIN</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Filière</th>
+                                <th>Année</th>
+                                <th>Statut</th>
+                                <th>Date inscription</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Les données seront chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Actions groupées -->
+            <div class="bulk-actions">
+                <select id="bulk-action-select">
+                    <option value="">Actions groupées...</option>
+                    <option value="activate">Activer</option>
+                    <option value="deactivate">Désactiver</option>
+                    <option value="export_selected">Exporter sélection</option>
+                    <option value="send_email">Envoyer email</option>
+                    <option value="delete">Supprimer</option>
+                </select>
+                <button id="apply-bulk-action" class="btn-bulk-action" disabled>
+                    Appliquer
+                </button>
+                <span id="selected-count">0 éléments sélectionnés</span>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total étudiants</h3>
+                        <p class="stat-number">1,245</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon new">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Nouveaux (30 jours)</h3>
+                        <p class="stat-number">87</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon active">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Actifs</h3>
+                        <p class="stat-number">1,120</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon graduated">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Diplômés</h3>
+                        <p class="stat-number">650</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de détails étudiant -->
+    <div id="etudiant-modal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 id="modal-etudiant-title">Détails de l'étudiant</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="etudiant-tabs">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="info">Informations</button>
+                        <button class="tab-btn" data-tab="academic">Parcours académique</button>
+                        <button class="tab-btn" data-tab="documents">Documents</button>
+                        <button class="tab-btn" data-tab="notes">Notes</button>
+                        <button class="tab-btn" data-tab="historique">Historique</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-info">
+                        <!-- Contenu des informations -->
+                    </div>
+                    
+                    <div class="tab-content" id="tab-academic">
+                        <!-- Contenu académique -->
+                    </div>
+                    
+                    <div class="tab-content" id="tab-documents">
+                        <!-- Documents -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Fermer</button>
+                <button class="btn btn-primary" id="edit-etudiant-btn">Modifier</button>
+                <button class="btn btn-danger" id="delete-etudiant-btn">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script src="../assets/js/etudiants-admin.js"></script>
+</body>
+</html>

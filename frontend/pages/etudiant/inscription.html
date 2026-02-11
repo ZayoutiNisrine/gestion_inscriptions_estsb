@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - ESTSB</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/forms.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1><i class="fas fa-user-graduate"></i> Formulaire d'Inscription ESTSB</h1>
+            <p>Remplissez soigneusement tous les champs obligatoires (*)</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">Informations Personnelles</div>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">Informations Académiques</div>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">Choix de Filière</div>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-label">Confirmation</div>
+            </div>
+        </div>
+
+        <!-- Form Steps -->
+        <form id="inscriptionForm" class="multi-step-form">
+            <!-- Step 1: Personal Info -->
+            <div class="form-step active" id="step1">
+                <h2><i class="fas fa-user"></i> Informations Personnelles</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom">Nom *</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom">Prénom *</label>
+                        <input type="text" id="prenom" name="prenom" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cin">CIN *</label>
+                        <input type="text" id="cin" name="cin" required maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="date_naissance">Date de Naissance *</label>
+                        <input type="date" id="date_naissance" name="date_naissance" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lieu_naissance">Lieu de Naissance *</label>
+                        <input type="text" id="lieu_naissance" name="lieu_naissance" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nationalite">Nationalité *</label>
+                        <input type="text" id="nationalite" name="nationalite" value="Marocaine" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adresse">Adresse Complète *</label>
+                    <textarea id="adresse" name="adresse" rows="3" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telephone">Téléphone *</label>
+                        <input type="tel" id="telephone" name="telephone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Academic Info -->
+            <div class="form-step" id="step2">
+                <h2><i class="fas fa-graduation-cap"></i> Informations Académiques</h2>
+                
+                <div class="form-group">
+                    <label for="niveau_etude">Niveau d'études *</label>
+                    <select id="niveau_etude" name="niveau_etude" required>
+                        <option value="">Sélectionnez votre niveau</option>
+                        <option value="bac">Baccalauréat</option>
+                        <option value="bac+1">Bac+1</option>
+                        <option value="bac+2">Bac+2</option>
+                        <option value="licence">Licence</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bac_type">Type de Bac *</label>
+                    <select id="bac_type" name="bac_type" required>
+                        <option value="">Sélectionnez...</option>
+                        <option value="sciences_maths">Sciences Mathématiques</option>
+                        <option value="sciences_exp">Sciences Expérimentales</option>
+                        <option value="techniques">Techniques</option>
+                        <option value="economie">Sciences Économiques</option>
+                        <option value="lettres">Sciences Humaines</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="annee_bac">Année d'obtention du Bac *</label>
+                        <input type="number" id="annee_bac" name="annee_bac" min="1990" max="2024" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="moyenne_bac">Moyenne du Bac *</label>
+                        <input type="number" step="0.01" id="moyenne_bac" name="moyenne_bac" min="0" max="20" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="etablissement_origine">Établissement d'origine *</label>
+                    <input type="text" id="etablissement_origine" name="etablissement_origine" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="diplome_sup">Diplôme supérieur (si existant)</label>
+                    <input type="text" id="diplome_sup" name="diplome_sup" placeholder="Ex: DEUG, DUT, Licence...">
+                </div>
+            </div>
+
+            <!-- Step 3: Filiere Choice -->
+            <div class="form-step" id="step3">
+                <h2><i class="fas fa-book"></i> Choix de Filière</h2>
+                
+                <div class="form-group">
+                    <label for="type_formation">Type de formation *</label>
+                    <select id="type_formation" name="type_formation" required>
+                        <option value="">Sélectionnez...</option>
+                        <option value="dut">DUT (2 ans)</option>
+                        <option value="bachelor">Bachelor (3 ans)</option>
+                        <option value="licence_pro">Licence Professionnelle</option>
+                    </select>
+                </div>
+
+                <!-- DUT Filières -->
+                <div class="filiere-group" id="dut-filieres" style="display: none;">
+                    <div class="form-group">
+                        <label for="filiere_dut_choix1">Premier choix de filière (DUT) *</label>
+                        <select id="filiere_dut_choix1" name="filiere_dut_choix1">
+                            <option value="">Sélectionnez une filière DUT</option>
+                            <option value="gi">Génie Informatique (GI)</option>
+                            <option value="gae">Génie Agro-Environnement (GAE)</option>
+                            <option value="ge">Génie Équin (GE)</option>
+                            <option value="tm">Techniques de Management (TM)</option>
+                            <option value="etde">Équipements et Techniques de Dessalement des Eaux (ETDE)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Bachelor Filières -->
+                <div class="filiere-group" id="bachelor-filieres" style="display: none;">
+                    <div class="form-group">
+                        <label for="filiere_bachelor_choix1">Premier choix de filière (Bachelor) *</label>
+                        <select id="filiere_bachelor_choix1" name="filiere_bachelor_choix1">
+                            <option value="">Sélectionnez une filière Bachelor</option>
+                            <option value="cgcf">Comptabilité, Gestion Comptable et Financière (CGCF)</option>
+                            <option value="bdapa">BDAPA</option>
+                            <option value="cstc">CSTC</option>
+                            <option value="isitw">ISITW</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="filiere_choix2">Deuxième choix de filière</label>
+                    <select id="filiere_choix2" name="filiere_choix2">
+                        <option value="">Sélectionnez une filière</option>
+                        <!-- Options seront dynamiquement remplies selon le type de formation -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Modalité de formation *</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="modalite" value="initial" required checked>
+                            Formation initiale
+                        </label>
+                        <label>
+                            <input type="radio" name="modalite" value="continue">
+                            Formation continue
+                        </label>
+                        <label>
+                            <input type="radio" name="modalite" value="alternance">
+                            Formation en alternance
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div class="form-step" id="step4">
+                <h2><i class="fas fa-check-circle"></i> Confirmation</h2>
+                
+                <div class="confirmation-summary">
+                    <h3>Récapitulatif de votre inscription</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <strong>Nom complet:</strong>
+                            <span id="summary-nom">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>CIN:</strong>
+                            <span id="summary-cin">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Email:</strong>
+                            <span id="summary-email">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Téléphone:</strong>
+                            <span id="summary-telephone">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Type de formation:</strong>
+                            <span id="summary-type-formation">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Filière choisie:</strong>
+                            <span id="summary-filiere">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Modalité:</strong>
+                            <span id="summary-modalite">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="accept_conditions" required>
+                        Je déclare sur l'honneur que les informations fournies sont exactes et complètes *
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="accept_reglement">
+                        J'accepte le règlement intérieur de l'ESTSB *
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="accept_newsletter">
+                        Je souhaite recevoir les actualités et informations de l'ESTSB
+                    </label>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="form-navigation">
+                <button type="button" class="btn btn-secondary" id="prevBtn">Précédent</button>
+                <button type="button" class="btn btn-primary" id="nextBtn">Suivant</button>
+                <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">Soumettre l'inscription</button>
+            </div>
+        </form>
+
+        <!-- Form Status -->
+        <div id="form-status" class="form-status"></div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/forms.js"></script>
+</body>
+</html>
